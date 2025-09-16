@@ -1,0 +1,49 @@
+---
+import Layout from '@layouts/main.astro';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Planes', href: '/planes' }
+];
+
+// Los mismos datos que en [id].astro para consistencia
+const planes = [
+  { id: '1', name: 'Servicio Básico', description: 'Un servicio esencial', price: '$29/mes' },
+  { id: '2', name: 'Producto Premium', description: 'Un producto de alta calidad', price: '$59/mes' },
+  { id: '3', name: 'Plan Pro', description: 'Nuestro plan más avanzado', price: '$99/mes' },
+  { id: 'especial', name: 'Item Especial', description: 'Un item único y especial', price: '$149/mes' }
+];
+---
+
+<Layout title='Planes' breadcrumbs={breadcrumbs}>
+  <main class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-6">Nuestros Planes</h1>
+    <p class="text-muted-foreground text-lg mb-8">Elige el plan que mejor se adapte a tus necesidades</p>
+    
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {planes.map((plan) => (
+        <Card>
+          <CardHeader>
+            <CardTitle>{plan.name}</CardTitle>
+            <CardDescription>{plan.description}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div class="text-3xl font-bold text-primary mb-2">{plan.price}</div>
+            <ul class="text-sm text-muted-foreground space-y-1">
+              <li>✓ Soporte 24/7</li>
+              <li>✓ Actualizaciones incluidas</li>
+              <li>✓ Garantía de satisfacción</li>
+            </ul>
+          </CardContent>
+          <CardFooter className="gap-2">
+            <Button asChild className="flex-1">
+              <a href={`/planes/${plan.id}`}>Ver detalles</a>
+            </Button>
+          </CardFooter>
+        </Card>
+      ))}
+    </div>
+  </main>
+</Layout>

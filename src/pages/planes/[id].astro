@@ -1,0 +1,121 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from '@layouts/main.astro';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+
+// Definir las rutas estáticas que queremos generar
+export const getStaticPaths = (() => {
+  const items = [
+    { 
+      id: '1', 
+      name: 'Servicio Básico', 
+      description: 'Un servicio esencial',
+      price: '$29/mes',
+      features: ['Soporte básico', '5 proyectos', '10GB almacenamiento']
+    },
+    { 
+      id: '2', 
+      name: 'Producto Premium', 
+      description: 'Un producto de alta calidad',
+      price: '$59/mes',
+      features: ['Soporte prioritario', '20 proyectos', '100GB almacenamiento', 'Analytics avanzados']
+    },
+    { 
+      id: '3', 
+      name: 'Plan Pro', 
+      description: 'Nuestro plan más avanzado',
+      price: '$99/mes',
+      features: ['Soporte 24/7', 'Proyectos ilimitados', '1TB almacenamiento', 'API completa', 'Integraciones']
+    },
+    { 
+      id: 'especial', 
+      name: 'Item Especial', 
+      description: 'Un item único y especial',
+      price: '$149/mes',
+      features: ['Todo incluido', 'Soporte dedicado', 'Configuración personalizada']
+    }
+  ];
+
+  return items.map((item) => ({
+    params: { id: item.id },
+    props: { item }
+  }));
+}) satisfies GetStaticPaths;
+
+const { item } = Astro.props;
+const { id } = Astro.params;
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Planes', href: '/planes' },
+  { name: item.name, href: `/planes/${id}` }
+];
+---
+
+<Layout 
+  title={item.name} 
+  breadcrumbs={breadcrumbs}
+>
+  <main class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl font-bold mb-4">{item.name}</h1>
+      <p class="text-muted-foreground text-xl mb-8">{item.description}</p>
+      
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Card principal del plan -->
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-2xl">Detalles del Plan</CardTitle>
+            <CardDescription>Todo lo que incluye este plan</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div class="text-4xl font-bold text-primary mb-6">{item.price}</div>
+            <ul class="space-y-3">
+              {item.features.map((feature) => (
+                <li class="flex items-center gap-2">
+                  <span class="text-primary">✓</span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+          <CardFooter>
+            <Button className="w-full" size="lg">Contratar Plan</Button>
+          </CardFooter>
+        </Card>
+
+        <!-- Card de información adicional -->
+        <Card>
+          <CardHeader>
+            <CardTitle>Información Adicional</CardTitle>
+            <CardDescription>Detalles técnicos y especificaciones</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <strong>ID del Plan:</strong> {id}
+            </div>
+            <div>
+              <strong>Disponibilidad:</strong> Inmediata
+            </div>
+            <div>
+              <strong>Período de prueba:</strong> 30 días
+            </div>
+            <div>
+              <strong>Cancelación:</strong> En cualquier momento
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+      
+      <div class="mt-8 flex gap-4 justify-center">
+        <Button asChild variant="outline">
+          <a href="/planes">← Volver a Planes</a>
+        </Button>
+        <Button asChild>
+          <a href="/">Ir al Home</a>
+        </Button>
+      </div>
+    </div>
+  </main>
+</Layout>

@@ -1,16 +1,49 @@
 ---
+import { NavBar } from '@/components/NavBar';
+import { BreadcrumbWrapper } from '@components/BreadcrumbWrapper';
 import '../styles/global.css';
-const { content } = Astro.props;
+import { ClientRouter } from 'astro:transitions';
+
+export interface Props {
+  title?: string;
+  breadcrumbs?: Array<{name: string, href: string}>;
+}
+
+const { title = 'Astro + TailwindCSS', breadcrumbs } = Astro.props;
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>{content.title}</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+        <ClientRouter />
+        
+        <!-- ESTO SÍ FUNCIONA - Script mega simple -->
+        <script is:inline>
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        </script>
+    </head>
+    <body>
+        <NavBar client:load />
+        <div class="container mx-auto py-4">
+            { breadcrumbs && <BreadcrumbWrapper items={breadcrumbs} client:load /> }
+        </div>
+        <div class="container mx-auto">
+            <slot />
+        </div>
+    </body>
 </html>
+
+<!-- Listener para View Transitions -->
+<script>
+    document.addEventListener('astro:after-swap', () => {
+        const theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+    });
+</script>
