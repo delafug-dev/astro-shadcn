@@ -1,4 +1,5 @@
 import { ModeToggle } from "./ModeToggle";
+import { Button } from "./ui/button";
 
 export const NavBar = () => {
   return (
@@ -21,7 +22,15 @@ export const NavBar = () => {
               Planes
             </a>
           </li>
-          <ModeToggle />
+          <div className="flex items-center gap-2">
+            <Button asChild variant="ghost" size="sm">
+              <a href="/login">Login</a>
+            </Button>
+            <Button asChild size="sm">
+              <a href="/register">Sign Up</a>
+            </Button>
+            <ModeToggle />
+          </div>
         </ul>
       </div>
     </nav>
